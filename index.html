@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>The Thriller BS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Fredericka+the+Great&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuraciones Generales */
+        :root {
+            --bg-oscuro: #4c4341; /* El café oscuro del fondo */
+            --bg-claro: #a38048; /* El color mostaza/dorado */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-oscuro);
+            color: white;
+            font-family: 'PT Serif', serif;
+            overflow-x: hidden;
+        }
+
+        /* Utilidades de Fuentes */
+        .fuente-cursiva { font-family: 'Dancing Script', cursive; }
+        .fuente-boceto { font-family: 'Fredericka the Great', display; font-weight: normal; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background-color: var(--bg-claro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 2.5rem;
+        }
+
+        /* Simula el recuadro oscuro que tienes en el botón "menú" y "acerca de" en Figma */
+        .nav-activo { background-color: rgba(0,0,0,0.2); padding: 0 15px; }
+        
+        .logo-nav { height: 60px; object-fit: contain; }
+
+        /* --- SECCIÓN 1: INICIO --- */
+        #inicio {
+            display: flex;
+            height: 90vh;
+            align-items: center;
+            padding-left: 80px;
+        }
+
+        .inicio-texto {
+            width: 50%;
+            z-index: 2;
+        }
+
+        .inicio-texto h1.the { font-size: 4rem; margin: 0; line-height: 0.8; }
+        .inicio-texto h1.thriller { font-size: 6rem; margin: 0 0 20px 0; line-height: 1; }
+        
+        .texto-subrayado {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            text-decoration: underline;
+            text-decoration-color: #3b82f6; /* Azul */
+            max-width: 90%;
+            display: block;
+        }
+
+        .btn-boceto {
+            background-color: var(--bg-claro);
+            color: white;
+            text-decoration: none;
+            font-size: 3rem;
+            padding: 5px 30px;
+            display: inline-block;
+            margin-top: 30px;
+        }
+
+        .inicio-imagen {
+            width: 50%;
+            height: 100%;
+            /* PON AQUÍ TU IMAGEN DE HERRAMIENTAS */
+            background-image: url('fondo-herramientas.jpg'); 
+            background-size: cover;
+            background-position: left center;
+            border-top-left-radius: 50px;
+            border-bottom-left-radius: 50px;
+        }
+
+        /* --- SECCIÓN 2: ACERCA DE --- */
+        #acerca {
+            padding: 80px;
+            /* PON AQUÍ TU IMAGEN DE PERSONAS */
+            background: linear-gradient(rgba(76, 67, 65, 0.85), rgba(76, 67, 65, 0.85)), url('fondo-personas.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 80vh;
+        }
+
+        #acerca h2 { font-size: 5rem; margin-top: 0; margin-bottom: 30px; }
+        #acerca p { font-size: 1.5rem; max-width: 900px; line-height: 1.4; margin-bottom: 20px; }
+
+        /* --- SECCIÓN 3: SERVICIOS --- */
+        #servicios {
+            padding: 80px;
+            /* PON AQUÍ TU IMAGEN DE LA BARBERÍA */
+            background: linear-gradient(rgba(76, 67, 65, 0.7), rgba(76, 67, 65, 0.7)), url('fondo-barberia.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 80vh;
+            text-align: center;
+        }
+
+        .titulo-caja {
+            background-color: rgba(163, 128, 72, 0.8);
+            display: inline-block;
+            padding: 5px 40px;
+            margin-bottom: 50px;
+        }
+        
+        .titulo-caja h2 { font-size: 4rem; margin: 0; }
+
+        .lista-servicios {
+            text-align: left;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .lista-servicios p { font-size: 1.5rem; margin-bottom: 30px; }
+
+        /* --- SECCIÓN 4: CONTACTO --- */
+        #contacto {
+            padding: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contacto-texto { width: 60%; }
+        .contacto-texto h2 { font-size: 5rem; margin-top: 0; margin-bottom: 20px; }
+        .contacto-texto p, .contacto-texto li { font-size: 1.4rem; line-height: 1.5; margin-bottom: 10px; }
+        .contacto-texto ul { list-style: disc; padding-left: 20px; }
+
+        .contacto-imagen { width: 40%; text-align: center; }
+        /* Controla el tamaño del emoji para que no se desborde como en el video */
+        .contacto-imagen img { max-width: 350px; height: auto; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio" class="fuente-cursiva nav-activo">menú</a>
+        <a href="#acerca" class="fuente-cursiva nav-activo">acerca de</a>
+        <img src="logo-tijeras.png" alt="Logo Tijeras" class="logo-nav">
+        <a href="#contacto" class="fuente-cursiva">contactanos</a>
+    </nav>
+
+    <section id="inicio">
+        <div class="inicio-texto">
+            <h1 class="fuente-cursiva the">The</h1>
+            <h1 class="fuente-boceto thriller">Thriller BS</h1>
+            <span class="texto-subrayado">
+                Thriller es un concepto de barbería vanguardista que<br>
+                fusiona el minimalismo moderno con la abstracción<br>
+                industrial. Inspirados en la limpieza visual y la<br>
+                experimentación asimétrica, esculpimos identidades<br>
+                únicas para quienes buscan un estilo auténtico y rebelde.
+            </span>
+            <br>
+            <a href="#servicios" class="fuente-boceto btn-boceto">Servicios</a>
+        </div>
+        <div class="inicio-imagen"></div>
+    </section>
+
+    <section id="acerca">
+        <h2 class="fuente-boceto">¿Qué somos?</h2>
+        <p>Thriller no es solo una barbería; es un manifiesto visual nacido de la intersección entre el minimalismo moderno y la cultura industrial urbana. Nuestra filosofía rechaza lo convencional para abrazar la abstracción, transformando cada corte en una pieza de precisión técnica y equilibrio asimétrico.</p>
+        <p>Entendemos el cabello y la barba como estructuras arquitectónicas que requieren una visión vanguardista para ser esculpidas. En nuestro espacio, la simplicidad es la máxima sofisticación, utilizando una paleta reducida y un diseño limpio para que lo único que destaque sea tu identidad. No seguimos tendencias; las deconstruimos para crear el nuevo estándar de la estética masculina.</p>
+    </section>
+
+    <section id="servicios">
+        <div class="titulo-caja">
+            <h2 class="fuente-boceto">Servicios</h2>
+        </div>
+        <div class="lista-servicios">
+            <p>-Corte Técnico (The Core): Diseño y escultura capilar basada en ángulos precisos y formas minimalistas. Precio: $50,000 COP.</p>
+            <p>-Perfilado Industrial (The Edge): Definición de barba con técnica de navaja abierta para un acabado de alto contraste. Precio: $35,000 COP.</p>
+            <p>-Protocolo Thriller (The Total): Experiencia completa de corte y perfilado bajo estándares de diseño industrial. Precio: $75,000 COP.</p>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="contacto-texto">
+            <h2 class="fuente-boceto">Contactanos!</h2>
+            <p>Sección: Contacto</p>
+            <ul>
+                <li>Dirección: Distrito Industrial Alpha, Bloque 9, Local 404, Ciudad Neón.</li>
+                <li>Horario de Atención: Ciclos de Lunes a Sábado, de 11:00 AM a 9:00 PM.</li>
+                <li>Teléfono / Enlace: +57 300 000 0000 (Línea encriptada Thriller).</li>
+                <li>Correo Electrónico: null@thriller.design.</li>
+            </ul>
+        </div>
+        <div class="contacto-imagen">
+            <img src="emoji-telefono.png" alt="Emoji llamando">
+        </div>
+    </section>
+
+</body>
+</html>
